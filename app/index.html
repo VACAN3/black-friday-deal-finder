@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Real Black Friday Deals, Checked Today</title>
+<meta name="description" content="A Black Friday deal finder with real prices checked on Nov 27, 2026: sale price, usual price, discount, store link and an honest call on every deal.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Black Friday &middot; November 27, 2026</p>
+    <h1>DealHound <span class="hound" aria-hidden="true">&#128054;</span></h1>
+    <p class="tagline">Real prices, checked today. No fake discounts, no inflated &ldquo;was&rdquo; prices.</p>
+    <p class="hero-note">Every deal below was read at its store or in a deals source that names the store, on Black Friday itself. Each one carries its check time, its source, and an honest call: is it really a bargain?</p>
+    <dl class="stats" id="stats" aria-label="Board statistics"></dl>
+  </div>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="Search and filters">
+    <div class="toolbar-row">
+      <label class="search-box">
+        <span class="visually-hidden">Search deals</span>
+        <input id="search" type="search" placeholder="Search a product, brand or store&hellip;" autocomplete="off">
+      </label>
+      <label class="select-wrap">
+        <span class="visually-hidden">Store</span>
+        <select id="store-filter" aria-label="Filter by store"></select>
+      </label>
+      <label class="select-wrap">
+        <span class="visually-hidden">Minimum discount</span>
+        <select id="discount-filter" aria-label="Filter by minimum discount">
+          <option value="0">Any discount</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="select-wrap">
+        <span class="visually-hidden">Sort deals</span>
+        <select id="sort" aria-label="Sort deals">
+          <option value="best">Sort: best deal first</option>
+          <option value="discount">Sort: biggest % off</option>
+          <option value="price">Sort: lowest price</option>
+          <option value="saving">Sort: biggest $ saving</option>
+        </select>
+      </label>
+      <label class="check-wrap">
+        <input id="new-lows-only" type="checkbox">
+        <span>New lows only</span>
+      </label>
+    </div>
+    <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section class="legend" aria-label="How to read the deal check">
+    <h2>How to read the deal check</h2>
+    <ul>
+      <li><span class="call call-new-low">New low</span> — the lowest price the source has ever tracked for this item.</li>
+      <li><span class="call call-great">Great price</span> — a deep cut, at or near the item&rsquo;s best price.</li>
+      <li><span class="call call-good">Good price</span> — a solid Black Friday cut, the usual sale level.</li>
+      <li><span class="call call-routine">Routine sale</span> — a real cut, but small, or the &ldquo;was&rdquo; price is inflated.</li>
+    </ul>
+  </section>
+
+  <section id="deal-wall" class="wall" aria-label="Deals"></section>
+  <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the discount bar.</p>
+</main>
+
+<div class="modal" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-title" hidden>
+  <div class="modal-card">
+    <button class="modal-close" id="compare-close" aria-label="Close comparison">&times;</button>
+    <h2 id="compare-title"></h2>
+    <p class="modal-sub" id="compare-sub"></p>
+    <table class="compare-table">
+      <thead>
+        <tr><th scope="col">Store</th><th scope="col">Price</th><th scope="col">Usual</th><th scope="col">Off</th><th scope="col"></th></tr>
+      </thead>
+      <tbody id="compare-body"></tbody>
+    </table>
+    <p class="modal-note">Prices were checked Nov 27, 2026, 07:30 UTC. Stores can change prices during the day — the link takes you to the store to confirm before you buy.</p>
+  </div>
+</div>
+
+<footer>
+  <h2>How this board was built</h2>
+  <p>On Black Friday, November 27, 2026, we read the live sale price of every product on this page at the store named, or in a deals roundup that names that store (RedmondPie, 9to5Toys, AppleInsider, Benzinga, DealNews, Walmart.com). Each card shows when its price was checked and where it was read. The &ldquo;was&rdquo; price is the regular or list price the same source showed. Nothing here is a guess: if a price could not be verified today, the product is not on the board.</p>
+  <p>A discount only counts if the &ldquo;was&rdquo; price is honest. Where a store&rsquo;s anchor price looked inflated against other stores, the call says so instead of celebrating the headline number.</p>
+  <p class="fineprint">DealHound is an independent price board. Prices change during Black Friday and Cyber Monday; always confirm the price at the store before buying. Store names and product names belong to their owners. This site loads nothing from the network — all deals live in its own files — and it sets no cookies and runs no trackers.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
